@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Son Kadeh QR</title>
+<meta name="claude:search" content="Bir masa üstü dedektif oyununun QR okuyucu sayfası. Basılı dosyadaki QR okutulunca yalnızca o karta ait ipucu, suçlama cevabı veya çözüm parçası gösterilir. Koyu lacivert dosya kartı görünümünde, kırmızı damgalı tek bir not.">
+<style>
+/* VOICE: resmî soruşturma dosyası, gece yarısı, kısa ve ciddi
+   IDEA: masaya bırakılmış tek bir dosya notu
+   PICTURE: ortada damgalı kâğıt kart, üstte dosya şeridi
+   COLOUR and TYPE: lacivert zemin, kâğıt beyazı kart, mühür kırmızısı; Archivo başlık, Source Sans gövde
+   LAYOUT: telefonda tek sütun, kart ekranın ortasında */
+:root{color-scheme:light dark;--bg:light-dark(#1c2b44,#0f1726);--kagit:light-dark(#fbf8f1,#f3efe6);--ink:#1c1c1c;--kirmizi:#9b1c1c;--soluk:#5b6270}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3","Segoe UI",Arial,sans-serif;display:flex;flex-direction:column;align-items:center;padding:24px 16px 40px;overflow-x:clip}
+.serit{color:#cfd6e3;font:600 13px/1.3 "Archivo","Segoe UI",Arial,sans-serif;letter-spacing:.06em;text-align:center;margin-bottom:18px}
+.serit b{color:#fff;display:block;font-size:22px;letter-spacing:.08em;margin-top:2px}
+.kart{position:relative;width:min(560px,100%);background:var(--kagit);border-radius:6px;padding:26px 22px 22px;box-shadow:0 18px 40px rgba(0,0,0,.35),0 2px 0 rgba(255,255,255,.4) inset}
+.kart::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--kirmizi);border-radius:6px 6px 0 0}
+.tur{display:inline-block;font:700 13px/1 "Archivo","Segoe UI",Arial,sans-serif;color:#fff;background:#1c2b44;padding:6px 10px;border-radius:3px}
+h1{font:800 28px/1.12 "Archivo","Segoe UI",Arial,sans-serif;color:#1c2b44;margin:12px 0 10px;text-wrap:balance}
+.metin{margin:0;white-space:pre-line}
+.damga{position:absolute;right:14px;top:18px;transform:rotate(-8deg);border:3px solid var(--kirmizi);color:var(--kirmizi);font:900 15px/1 "Archivo",Arial,sans-serif;padding:5px 9px;opacity:.8}
+.damga.dogru{border-color:#1d6b3a;color:#1d6b3a}
+.alt{margin-top:18px;padding-top:12px;border-top:1px dashed #c9c2b3;font-size:14px;color:var(--soluk)}
+.bos h1{font-size:24px}
+@media(max-width:420px){h1{font-size:24px}.kart{padding:24px 18px 18px}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="serit">KUZEY MARMARA CİNAYET MASASI · KURGUSAL<b>SON KADEH · 2027/0017</b></div>
+<main class="kart" id="kart">
+  <span class="tur">QR okuyucu</span>
+  <h1>Dosyadaki bir QR kodu okutun</h1>
+  <p class="metin">Bu sayfa yalnızca okuttuğunuz karta ait notu gösterir.</p>
+</main>
+<script>
+{
+const NOTLAR = {"ipucu-1-1": {"tur": "İpucu · Soru 1 · Kademe 1", "baslik": "Kaza mı, cinayet mi?", "metin": "Tolga kendi isteğiyle mi o hale geldi? Adli tıp raporundaki kan değerlerine ve sağlık kaydı notuna bak. Sonra düşmenin yönüne ve göğüsteki izlere bak.", "alt": "Hâlâ takıldıysanız bir sonraki kademeyi okutun."}, "ipucu-1-2": {"tur": "İpucu · Soru 1 · Kademe 2", "baslik": "Kaza mı, cinayet mi?", "metin": "Merdiven saat 18.00'de tuzlanmıştı (Belge 16) ve basamakta kayma izi yok. Kardaki iz setlerini say: A seti kime ait olabilir, nereden başlıyor? Kar 00.40'ta durmuştu.", "alt": "Hâlâ takıldıysanız bir sonraki kademeyi okutun."}, "ipucu-1-3": {"tur": "İpucu · Soru 1 · Kademe 3", "baslik": "Kaza mı, cinayet mi?", "metin": "Bu bir CİNAYET. Kanında reçetesi olmayan uyku ilacı var ve kadehinde de (K1). Göğsünde önden itme morlukları var, elleriyle düşüşü önlememiş. Garaj kapısından teras köşesine gidip dönen ikinci bir iz seti var.", "alt": "Hâlâ takıldıysanız bir sonraki kademeyi okutun."}, "ipucu-2-1": {"tur": "İpucu · Soru 2 · Kademe 1", "baslik": "Fırsat kimdeydi?", "metin": "Saat 00.55 ile 01.15 arasında herkes neredeydi? Akıllı saat düşüşü kaç gibi kaydetti? Sosyal medya tespit tutanağındaki paylaşımlara ve kimlerin göründüğüne bak.", "alt": "Hâlâ takıldıysanız bir sonraki kademeyi okutun."}, "ipucu-2-2": {"tur": "İpucu · Soru 2 · Kademe 2", "baslik": "Fırsat kimdeydi?", "metin": "Tabu masasında görünmeyen iki kişi var. Biri o saatte telefonda kardeşiyle konuşuyordu: operatör kaydı ve Ceren'in beyanı. A iz setinin numarası ve deseni neydi? Kanıt listesindeki ayakkabılarla karşılaştır.", "alt": "Hâlâ takıldıysanız bir sonraki kademeyi okutun."}, "ipucu-2-3": {"tur": "İpucu · Soru 2 · Kademe 3", "baslik": "Fırsat kimdeydi?", "metin": "Tabu'da olmayanlar Mert K. ve Emre. Mert K. üst kattaydı ve 34 dakika telefondaydı; botu 43, deseni dalgalı. A izleri 44 numara, zikzak desen ve garajdan başlıyor. Oğuzhan da 44 giyiyor ama botu kare desenli, kuru ve kendisi masada.", "alt": "Hâlâ takıldıysanız bir sonraki kademeyi okutun."}, "ipucu-3-1": {"tur": "İpucu · Soru 3 · Kademe 1", "baslik": "Katil, yöntem, sebep", "metin": "İfadesinde söylediği bir şey başka bir belgeyle çelişen kişiyi bul. Garaja odaklan: o gece garajda ne vardı, ne yoktu?", "alt": "Hâlâ takıldıysanız bir sonraki kademeyi okutun."}, "ipucu-3-2": {"tur": "İpucu · Soru 3 · Kademe 2", "baslik": "Katil, yöntem, sebep", "metin": "Buzlar nerede duruyordu (Merve, villa sahibi, K6, K7)? Botlar nerede bulundu (K4, K5)? Uyku ilacı kimin, kaç tablet eksik, yerini kim biliyor? Gece yarısı kadehleri kim doldurdu?", "alt": "Hâlâ takıldıysanız bir sonraki kademeyi okutun."}, "ipucu-3-3": {"tur": "İpucu · Soru 3 · Kademe 3", "baslik": "Katil, yöntem, sebep", "metin": "Tolga'nın telefonundaki Emre yazışmasını (Belge 13) ve Emre'nin arşiv kaydını (Belge 12) oku. 250.000 TL nereye gitti, Tolga ne zamana kadar süre vermişti?", "alt": "Hâlâ takıldıysanız bir sonraki kademeyi okutun."}, "suclama-mert-k": {"tur": "Suçlama", "baslik": "Mert K.", "damga": "YANLIŞ", "metin": "Sebebi en açık olan Mert K., ama 00.48 ile 01.22 arasında üst kattaki odasında kız kardeşiyle telefondaydı. Botu 43 numara ve dalgalı desenli, izler ise 44, zikzak ve garajdan başlıyor. Öfke, katil olmak için yetmez. Dosyaya dönün.", "alt": "Dosyaya dönüp tekrar deneyebilirsiniz."}, "suclama-emir": {"tur": "Suçlama", "baslik": "Emir", "damga": "YANLIŞ", "metin": "Emir ilişkiyi 00.20'de balkonda bitirdi (Tolga'nın 00.27 mesajı). 00.45'ten sonra Tabu masasındaydı ve üç paylaşımda da görünüyor. Mesajları Mert K. görmesin diye sildi. Dosyaya dönün.", "alt": "Dosyaya dönüp tekrar deneyebilirsiniz."}, "suclama-belfin": {"tur": "Suçlama", "baslik": "Belfin", "damga": "YANLIŞ", "metin": "İlaç Belfin'in, ama o 00.52, 01.04 ve 01.17 paylaşımlarında masada. Üstelik ilacın yerini bilen tek kişi o değil. Kutudan kim, ne zaman tablet alabilirdi? Dosyaya dönün.", "alt": "Dosyaya dönüp tekrar deneyebilirsiniz."}, "suclama-oguzhan": {"tur": "Suçlama", "baslik": "Oğuzhan", "damga": "YANLIŞ", "metin": "Oğuzhan da 44 giyiyor ama botları antrede kuru duruyordu, tabanı kare desenli. 01.04 videosunda kart anlatan kişi o. Dosyaya dönün.", "alt": "Dosyaya dönüp tekrar deneyebilirsiniz."}, "suclama-irem": {"tur": "Suçlama", "baslik": "İrem", "damga": "YANLIŞ", "metin": "İrem cesedi buldu ama 01.30'a kadar Tabu masasındaydı. Kardaki izleri 37 numara ve teras kapısından başlıyor. Dosyaya dönün.", "alt": "Dosyaya dönüp tekrar deneyebilirsiniz."}, "suclama-mert-s": {"tur": "Suçlama", "baslik": "Mert S.", "damga": "YANLIŞ", "metin": "Mert S. cesedi İrem'le birlikte buldu ve 112'yi aradı. 01.30'a kadar masadaydı; izleri 42 numara spor ayakkabı ve teras kapısından başlıyor. Dosyaya dönün.", "alt": "Dosyaya dönüp tekrar deneyebilirsiniz."}, "suclama-merve": {"tur": "Suçlama", "baslik": "Merve", "damga": "YANLIŞ", "metin": "Merve bütün gece Tabu masasındaydı. Asıl ipucunu o verdi: buzların nerede durduğunu söyleyen kişi o. Dosyaya dönün.", "alt": "Dosyaya dönüp tekrar deneyebilirsiniz."}, "suclama-emre": {"tur": "Suçlama", "baslik": "Emre", "damga": "DOĞRU", "metin": "Yöntemi ve sebebi de bulduysanız Belge 19'daki çözüm QR'larını okutun. Bulmadıysanız önce Belge 03, 08, 09 ve 13'e tekrar bakın.", "alt": "Belge 19 · Çözüm QR'larına geçin."}, "cozum-1": {"tur": "Çözüm · 1/5", "baslik": "Kati̇l ve sebep", "metin": "Tolga'yı Emre öldürdü. Emre gizli bir bahis bağımlısıydı. Belfin'le ev için biriktirdikleri parayı ve Haziran'da Tolga'dan aldığı 250.000 TL'yi bahiste kaybetti. Tolga bunu Kasım'da öğrendi ve 30 Aralık'ta son süreyi verdi: yılbaşına kadar ya Emre Belfin'e anlatacaktı ya Tolga.", "alt": "Sıradaki çözüm parçasını okutun."}, "cozum-2": {"tur": "Çözüm · 2/5", "baslik": "İlaç", "metin": "Belfin'in uyku ilacını her gece çantadan çıkarıp ona veren Emre'ydi. Kutudan 2 tablet aldı (28 yerine 26 kaldı). Gece yarısı kadehleri o doldurdu ve ezilmiş ilacı Tolga'nın kadehine kattı. İlaç 30-50 dakikada etkisini gösterdi: Tolga 00.50'de sendeleyerek terasa çıktı.", "alt": "Sıradaki çözüm parçasını okutun."}, "cozum-3": {"tur": "Çözüm · 3/5", "baslik": "İtme", "metin": "00.55'te Emre 'garajdan buz getireyim' dedi. Garajda botlarını giydi, yan kapıdan karlı bahçeye çıktı, teras köşesinden gelip merdiven başında uyuşmuş duran Tolga'yı göğsünden itti. Saat 01.06'da düşüşü kaydetti. Emre aynı izlerden döndü, botları garajda bıraktı, buzu mutfaktan alıp 01.15'te salona geldi.", "alt": "Sıradaki çözüm parçasını okutun."}, "cozum-4": {"tur": "Çözüm · 4/5", "baslik": "Onu ele verenler", "metin": "1) 'Garajdaki dondurucudan buz aldım' dedi; dondurucu bozuk, fişi çekili ve boştu (K6, villa sahibi), buzlar mutfaktaydı (Merve, K7). 2) 'Botlarım antrede' dedi; ıslak botları garajda bulundu, 44 numara ve zikzak desen, A izleriyle aynı (K4, K5). 3) 01.17 fotoğrafında ıslak omuzlar, Emir'in gördüğü kar. 4) Telefondaki borç yazışması ve bahis kaydı.", "alt": "Sıradaki çözüm parçasını okutun."}, "cozum-5": {"tur": "Çözüm · 5/5", "baslik": "Di̇ğerleri̇ neden deği̇l", "metin": "Mert K. 00.48-01.22 arası kardeşiyle telefondaydı, botu 43. Emir ilişkiyi 00.27'de bitirmişti. Emir, Belfin, Oğuzhan, İrem, Mert S. ve Merve 00.52-01.17 paylaşımlarında Tabu masasında. PUAN: katil +3, yöntem +2, sebep +2, kullanılan her ipucu -1. 7 puan: Komiser Turgut'un ekibine hoş geldiniz.", "alt": "Dosya kapandı. İyi oyundu."}};
+const kart = document.getElementById('kart');
+const kacis = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const goster = () => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const n = NOTLAR[id];
+  if (!n) {
+    kart.className = 'kart bos';
+    kart.innerHTML = '<span class="tur">QR okuyucu</span><h1>Dosyadaki bir QR kodu okutun</h1><p class="metin">Bu sayfa yalnızca okuttuğunuz karta ait notu gösterir.</p>';
+    return;
+  }
+  const damga = n.damga ? `<span class="damga ${n.damga === 'DOĞRU' ? 'dogru' : ''}">${kacis(n.damga)}</span>` : '';
+  kart.className = 'kart';
+  kart.innerHTML = `${damga}<span class="tur">${kacis(n.tur)}</span><h1>${kacis(n.baslik)}</h1><p class="metin">${kacis(n.metin)}</p><div class="alt">${kacis(n.alt)}</div>`;
+  document.title = n.baslik + ' · Son Kadeh';
+};
+addEventListener('hashchange', goster);
+goster();
+}
+</script>
+</body>
+</html>
